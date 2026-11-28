@@ -1,0 +1,191 @@
+/* ==========================================================================
+   KATRYNA STUDIO BEAUTY — EDITORIAL COMPONENTS STYLESHEET
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. NAVBAR & BRAND LOGO
+   -------------------------------------------------------------------------- */
+#header,
+#navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(248, 241, 237, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(100, 45, 59, 0.12);
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+#navbar.shadow-sm,
+#navbar.shadow-xs,
+#header.is-scrolled {
+  background: rgba(248, 241, 237, 0.97);
+  border-bottom-color: rgba(197, 164, 109, 0.28);
+  box-shadow: 0 8px 28px -14px rgba(100, 45, 59, 0.16);
+}
+
+#navbar .container {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: min-height 0.3s ease;
+}
+
+#navbar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9999px;
+}
+
+/* Editorial navigation links with gold underline hover */
+#navbar nav[aria-label="Main navigation"] a[data-nav-link]:not([href="#reservation"]) {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brown);
+  padding-block: 6px;
+  transition: color 0.3s ease;
+}
+
+#navbar nav[aria-label="Main navigation"] a[data-nav-link]:not([href="#reservation"]):hover {
+  color: var(--color-burgundy);
+}
+
+#navbar nav[aria-label="Main navigation"] a[data-nav-link]:not([href="#reservation"])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  transition: width 0.3s ease;
+}
+
+#navbar nav[aria-label="Main navigation"] a[data-nav-link]:not([href="#reservation"]):hover::after {
+  width: 100%;
+}
+
+/* Primary Navbar CTA button in logo pink */
+#navbar a[href="#reservation"] {
+  background-color: var(--color-pink);
+  color: var(--color-burgundy);
+  border: 1px solid rgba(197, 164, 109, 0.55);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  transition:
+    transform 0.25s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#navbar a[href="#reservation"]:hover {
+  background-color: var(--color-rose);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(100, 45, 59, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Mobile menu toggle button */
+#navbar button {
+  border: 1px solid rgba(100, 45, 59, 0.16);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+#navbar button:hover {
+  background-color: rgba(217, 166, 166, 0.22);
+  border-color: rgba(197, 164, 109, 0.45);
+}
+
+/* Mobile dropdown menu */
+#mobile-menu {
+  background: rgba(248, 241, 237, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(100, 45, 59, 0.12);
+  box-shadow: 0 12px 24px rgba(74, 48, 45, 0.08);
+}
+
+#mobile-menu a {
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+
+#mobile-menu a:hover {
+  color: var(--color-burgundy);
+}
+
+/* --------------------------------------------------------------------------
+   2. SHARED EDITORIAL BUTTONS (LOGO PINK PALETTE)
+   -------------------------------------------------------------------------- */
+.btn-katryna-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-pink);
+  color: var(--color-burgundy);
+  border: 1px solid rgba(197, 164, 109, 0.65);
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  box-shadow: 0 10px 24px -10px rgba(74, 48, 45, 0.35);
+  transition:
+    transform 0.25s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-katryna-pink:hover {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -12px rgba(74, 48, 45, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   3. RESPONSIVE ADJUSTMENTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  #navbar .container {
+    min-height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #header,
+  #navbar,
+  #navbar .container,
+  #navbar nav[aria-label="Main navigation"] a[data-nav-link]:not([href="#reservation"]),
+  #navbar nav[aria-label="Main navigation"] a[data-nav-link]:not([href="#reservation"])::after,
+  #navbar a[href="#reservation"],
+  #navbar button,
+  #mobile-menu,
+  #mobile-menu a,
+  .btn-katryna-pink {
+    transition: none !important;
+  }
+}
